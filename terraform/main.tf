@@ -1,4 +1,13 @@
 terraform {
+  required_version = ">= 1.10.0"
+
+  backend "s3" {
+    bucket = "oc-p5-terraform-nico-312718515042-eu-north-1-an"
+    key    = "p5/terraform.tfstate"
+    region = "eu-north-1"
+    encrypt = true
+    use_lockfile = true
+  }
   required_providers {
     aws = {
       source  = "hashicorp/aws"
